@@ -22,4 +22,255 @@ a:focus-visible{outline:3px solid #f5ae3e;outline-offset:3px}
 @media(max-width:600px){h1{font-size:2rem}}
 </style><!-- After GA4 setup, add the official Google tag snippet here and update privacy notice. Do not publish a placeholder measurement ID. --></head><body><header><strong><a href="index.html">PrintStart Adelaide</a></strong><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="artwork-guide.html">Artwork Guide</a><a href="contact.html">Contact</a></nav></header><main id="main-content"><section class="hero"><h1>Printing ideas for Adelaide small businesses and events</h1><p>PrintStart Adelaide is a proposed local printing startup helping customers understand options for business cards, flyers and event posters. Explore specifications and prepare your artwork before requesting a tailored quote.</p><a class="button" href="contact.html">Request a quote</a>
 <a class="button" href="flyers.html">Explore Flyer Printing</a>
-</section><h2>Explore our print products</h2><div class="cards"><article class="card"><h3>Business cards</h3><p>Compare sizes, paper choices and artwork basics.</p><a href="business-cards.html">Explore business cards</a></article><article class="card"><h3>Flyers</h3><p>Plan flyers for local promotions and small events.</p><a href="flyers.html">Explore flyers</a></article><article class="card"><h3>Event posters</h3><p>Prepare readable posters for community announcements.</p><a href="posters.html">Explore posters</a></article></div></main><footer><p>PrintStart Adelaide — student demonstration concept, not an operating print service.</p><a href="privacy.html">Privacy notice</a> · <a href="contact.html">Contact</a></footer></body></html>
+</section><h2>Explore our print products</h2><div class="cards"><article class="card"><h3>Business cards</h3><p>Compare sizes, paper choices and artwork basics.</p><a href="business-cards.html">Explore business cards</a></article><article class="card"><h3>Flyers</h3><p>Plan flyers for local promotions and small events.</p><a href="flyers.html">Explore flyers</a></article><article class="card"><h3>Event posters</h3><p>Prepare readable posters for community announcements.</p><a href="posters.html">Explore posters</a></article></div></main><footer><p>PrintStart Adelaide — student demonstration concept, not an operating print service.</p><a href="privacy.html">Privacy notice</a> · <a href="contact.html">Contact</a></footer><!-- PrintStart Adelaide FAQ Chatbot -->
+<style>
+#printstart-chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+.chat-toggle {
+    background: #0b3d91;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.chat-window {
+    display: none;
+    width: 340px;
+    max-width: 90vw;
+    height: 500px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    margin-bottom: 10px;
+}
+
+.chat-header {
+    background: #0b3d91;
+    color: white;
+    padding: 15px;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.chat-header p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.chat-messages {
+    height: 340px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f4f7fa;
+}
+
+.bot-message,
+.user-message {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.4;
+}
+
+.bot-message {
+    background: #16b6a7;
+    color: white;
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    background: #0b3d91;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+}
+
+.chat-input button {
+    border: none;
+    background: #16b6a7;
+    color: white;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.quick-questions {
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.quick-btn {
+    border: none;
+    background: #e8f7f5;
+    color: #0b3d91;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .chat-window {
+        width: 95vw;
+        height: 80vh;
+    }
+
+    .chat-messages {
+        height: calc(80vh - 180px);
+    }
+}
+</style>
+
+<div id="printstart-chatbot">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>PrintStart Assistant</h3>
+            <p>Rule-Based Demonstration Assistant • No personal information required</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-message">
+                Welcome to PrintStart Adelaide! Ask me about business cards, flyers, posters, artwork preparation, or requesting a quote.
+            </div>
+        </div>
+
+        <div class="quick-questions">
+            <button class="quick-btn" onclick="askQuestion('business cards')">Business Cards</button>
+            <button class="quick-btn" onclick="askQuestion('flyers')">Flyers</button>
+            <button class="quick-btn" onclick="askQuestion('posters')">Posters</button>
+            <button class="quick-btn" onclick="askQuestion('artwork')">Artwork</button>
+            <button class="quick-btn" onclick="askQuestion('quote')">Quotes</button>
+        </div>
+
+        <div class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask a question..."
+                onkeypress="if(event.key==='Enter'){sendMessage();}"
+            >
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <button class="chat-toggle" onclick="toggleChat()">
+        💬 FAQ Assistant
+    </button>
+</div>
+
+<script>
+const chatWindow = document.getElementById('chatWindow');
+const messages = document.getElementById('chatMessages');
+
+function toggleChat() {
+    chatWindow.style.display =
+        chatWindow.style.display === 'block' ? 'none' : 'block';
+}
+
+function addMessage(text, sender) {
+    const div = document.createElement('div');
+    div.className = sender === 'user'
+        ? 'user-message'
+        : 'bot-message';
+
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function sendMessage() {
+    const input = document.getElementById('userInput');
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, 'user');
+
+    setTimeout(() => {
+        addMessage(getResponse(question), 'bot');
+    }, 300);
+
+    input.value = '';
+}
+
+function askQuestion(question) {
+    addMessage(question, 'user');
+
+    setTimeout(() => {
+        addMessage(getResponse(question), 'bot');
+    }, 300);
+}
+
+function getResponse(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes('business card') || q.includes('card')) {
+        return "We offer business card printing for student demonstration purposes. Popular options include full-colour single-sided or double-sided cards on quality cardstock.";
+    }
+
+    if (q.includes('flyer') || q.includes('flyers')) {
+        return "Flyers are available in a range of sizes such as A5 and A4. Full-colour printing is commonly used for promotions, events and marketing materials.";
+    }
+
+    if (q.includes('poster') || q.includes('posters')) {
+        return "Poster printing is available in common sizes including A3, A2 and A1. High-resolution artwork is recommended for the best print quality.";
+    }
+
+    if (q.includes('artwork') ||
+        q.includes('design') ||
+        q.includes('file')) {
+        return "For best results, supply artwork as a PDF with images at 300 DPI, CMYK colour mode and appropriate bleed settings if required.";
+    }
+
+    if (q.includes('quote') ||
+        q.includes('price') ||
+        q.includes('cost')) {
+        return "To request a quote, provide details such as product type, size, quantity and printing requirements. This demonstration assistant does not collect personal information.";
+    }
+
+    if (q.includes('hello') ||
+        q.includes('hi') ||
+        q.includes('hey')) {
+        return "Hello! I can answer questions about business cards, flyers, posters, artwork preparation and quotes.";
+    }
+
+    return "I'm a rule-based demonstration assistant. Try asking about business cards, flyer printing, poster printing, artwork preparation or requesting a quote.";
+}
+</script>
+<!-- End PrintStart Adelaide FAQ Chatbot --></body></html>
